@@ -1,0 +1,13 @@
+{
+  "regions": ["US", "EU", "APAC"],
+  "tables": [
+    {
+      "name": "forecast_hourly",
+      "source": "samples.accuweather.forecast_hourly_metric"
+    },
+    {
+      "name": "forecast_daily",
+      "source": "samples.accuweather.forecast_daily_calendar_metric"
+    }
+  ]
+}

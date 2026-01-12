@@ -1,0 +1,44 @@
+# Databricks Asset Bundle Template for Data Consolidation
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+#
+# SETUP: Replace all <placeholder> values with your actual configuration before deploying.
+
+bundle:
+  name: consolidation_pipeline
+
+include:
+  - resources/*.yml
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  project_name:
+    description: Project name used in resource naming
+    default: "my_project"
+  catalog:
+    description: The Unity Catalog to use
+  schema:
+    description: The schema (database) to use
+
+targets:
+  # Development target - for testing and iteration
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<dev-workspace-url>.cloud.databricks.com/
+    variables:
+      catalog: <dev-catalog>
+      schema: dev
+
+  # Production target - for production workloads
+  prod:
+    mode: production
+    workspace:
+      host: https://<prod-workspace-url>.cloud.databricks.com/
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: <prod-catalog>
+      schema: prod
+    permissions:
+      - user_name: <your-email>@example.com
+        level: CAN_MANAGE

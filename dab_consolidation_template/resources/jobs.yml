@@ -1,0 +1,24 @@
+# Databricks Job configuration
+# This job runs the consolidation pipeline on-demand or on a schedule.
+
+resources:
+  jobs:
+    consolidation_job:
+      name: ${var.project_name}_consolidation_job
+
+      # Uncomment to run on a schedule:
+      # trigger:
+      #   periodic:
+      #     interval: 1
+      #     unit: DAYS
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+
+      tasks:
+        - task_key: run_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.consolidation_pipeline.id}
